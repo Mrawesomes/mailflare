@@ -8,6 +8,7 @@ export async function submitConsent(input: {
 	request: Record<string, string>;
 	scopes: McpScope[];
 	mailboxIds: string[];
+	canApproveOwnSends: boolean;
 	stepUpToken?: string;
 }): Promise<string> {
 	// With a step-up token, a 401 means that proof was refused, not that the session ended.

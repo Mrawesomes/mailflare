@@ -15,7 +15,7 @@ Use this for tools that add remote MCP servers by URL and sign you in themselves
 3. Choose what the tool may do and which mailboxes it may use, then select **Allow**. Mail permissions ask you to confirm your identity, as creating a key does.
 4. You go back to the tool, which is now connected.
 
-Allowing creates an MCP key named after the tool, with the permissions and mailboxes you chose. It appears in **Settings → API keys**, where you can revoke it at any time. Admin permissions are never offered through sign-in, and **Allow this key to approve its own sends** starts off, as for any key.
+Allowing creates an MCP key named after the tool, with the permissions and mailboxes you chose. It appears in **Settings → API keys**, where you can revoke it at any time. Admin permissions are never offered through sign-in. **Allow this key to approve its own sends** starts off, as for any key; you can tick it on the consent screen, which asks you to verify your identity as Settings does.
 
 Under the hood this follows the [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization): OAuth 2.1 with PKCE (S256), dynamic client registration, and discovery through `/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`. `/mcp` answers an unauthenticated request with a `WWW-Authenticate` header that points there. Access tokens do not expire; they last until you revoke the key. Registrations that never complete a sign-in are removed after a day.
 

@@ -31,17 +31,19 @@ export function ConsentClient({ clientName, keyName, returnHost, email, request,
 	const { status } = useSecurityStatus();
 	const [scopes, setScopes] = useState<McpScope[]>(requestedScopes);
 	const [mailboxIds, setMailboxIds] = useState<string[]>(mailboxes.length === 1 ? [mailboxes[0].id] : []);
+	const [ownSends, setOwnSends] = useState(false);
 	const [confirming, setConfirming] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const needsMailbox = mcpScopesNeedMailbox(scopes);
+	const canApproveOwnSends = ownSends && scopes.includes("mcp:request-send");
 	const canApprove = scopes.length > 0 && (!needsMailbox || mailboxIds.length > 0);
 
 	async function decide(decision: "approve" | "deny", stepUpToken?: string) {
 		setBusy(true);
 		setError(null);
 		try {
-			const redirect = await submitConsent({ decision, request, scopes, mailboxIds, stepUpToken });
+			const redirect = await submitConsent({ decision, request, scopes, mailboxIds, canApproveOwnSends, stepUpToken });
 			window.location.assign(redirect);
 		} catch (cause) {
 			setBusy(false);
@@ -75,6 +77,10 @@ export function ConsentClient({ clientName, keyName, returnHost, email, request,
 					{mailbox.address}
 				</label>)}
 			</fieldset>
+			{scopes.includes("mcp:request-send") && <label className="flex items-start gap-3 text-sm">
+				<Checkbox checked={ownSends} disabled={busy} onChange={(event) => setOwnSends(event.target.checked)} />
+				<span><strong className="text-fg">{t("apiKeys.ownSendApproval.label")}</strong><span className="block text-fg-muted">{t("apiKeys.ownSendApproval.description")}</span></span>
+			</label>}
 			<p className="text-sm text-fg-muted">{t("oauth.consent.keyNotice", { name: keyName })}</p>
 			{error && <Alert tone="danger" role="alert">{error}</Alert>}
 			<div className="flex flex-wrap gap-2">
@@ -88,7 +94,7 @@ export function ConsentClient({ clientName, keyName, returnHost, email, request,
 			hasPasskey={(status?.passkeys.length ?? 0) > 0}
 			requireSecondFactor={status?.requireSecondFactor ?? false}
 			totpEnabled={status?.totpEnabled ?? false}
-			action="api_key.create"
+			action={canApproveOwnSends ? "mcp_key.approve_own_sends" : "api_key.create"}
 			onOpenChange={setConfirming}
 			onAuthorized={(token) => decide("approve", token)}
 		/>

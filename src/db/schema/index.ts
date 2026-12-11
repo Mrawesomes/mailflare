@@ -1918,6 +1918,8 @@ export const oauthAuthorizationCodes = sqliteTable("oauth_authorization_codes", 
 	mailboxIds: text("mailbox_ids").notNull(),
 	/** RFC 8707 resource the client asked for, when it sent one. */
 	resource: text("resource"),
+	/** The user ticked "approve its own sends" on the consent screen; copied to the key. */
+	canApproveOwnSends: bool("can_approve_own_sends").notNull().default(false),
 	expiresAt: timestamp("expires_at").notNull(),
 	createdAt: timestamp("created_at").notNull().$defaultFn(() => new Date()),
 }, (t) => [

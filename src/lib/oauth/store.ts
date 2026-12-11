@@ -40,6 +40,7 @@ export async function createAuthorizationCode(env: CloudflareEnv, grant: {
 	scopes: McpScope[];
 	mailboxIds: string[];
 	resource?: string;
+	canApproveOwnSends: boolean;
 }): Promise<string> {
 	const code = `mfc_${newId()}${newId()}`;
 	await getDb(env).insert(oauthAuthorizationCodes).values({
@@ -51,6 +52,7 @@ export async function createAuthorizationCode(env: CloudflareEnv, grant: {
 		scopes: JSON.stringify(grant.scopes),
 		mailboxIds: JSON.stringify(grant.mailboxIds),
 		resource: grant.resource ?? null,
+		canApproveOwnSends: grant.canApproveOwnSends,
 		expiresAt: new Date(Date.now() + AUTHORIZATION_CODE_TTL_SECONDS * 1000),
 	});
 	return code;
@@ -105,7 +107,8 @@ export async function exchangeAuthorizationCode(env: CloudflareEnv, request: Tok
 	const mailboxIds = await readableMailboxIds(db, user, parseStringArray(row.mailboxIds));
 	if (!scopes.length || (mcpScopesNeedMailbox(scopes) && !mailboxIds.length)) return fail(invalidGrant("The approved access is no longer available"));
 
-	const { key } = await createMcpKey(db, { userId: user.id, name: clientDisplayName(client.name), scopes, mailboxIds });
+	const canApproveOwnSends = row.canApproveOwnSends && scopes.includes("mcp:request-send");
+	const { key } = await createMcpKey(db, { userId: user.id, name: clientDisplayName(client.name), scopes, mailboxIds, canApproveOwnSends });
 	await db.update(oauthClients).set({ lastUsedAt: new Date() }).where(eq(oauthClients.id, client.id));
 	return { ok: true, accessToken: key, scopes };
 }

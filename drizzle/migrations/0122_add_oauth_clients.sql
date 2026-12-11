@@ -19,6 +19,7 @@ CREATE TABLE `oauth_authorization_codes` (
 	`scopes` text NOT NULL,
 	`mailbox_ids` text NOT NULL,
 	`resource` text,
+	`can_approve_own_sends` integer DEFAULT false NOT NULL,
 	`expires_at` integer NOT NULL,
 	`created_at` integer NOT NULL,
 	FOREIGN KEY (`client_id`) REFERENCES `oauth_clients`(`id`) ON UPDATE no action ON DELETE cascade,

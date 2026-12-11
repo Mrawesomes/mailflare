@@ -16,6 +16,7 @@ const decisionSchema = z.object({
 	request: z.record(z.string(), z.string().max(4000)),
 	scopes: z.array(z.enum(MCP_SCOPES)).max(MCP_SCOPES.length).default([]),
 	mailboxIds: z.array(z.string().min(1)).max(30).default([]),
+	canApproveOwnSends: z.boolean().default(false),
 	stepUpToken: z.string().min(8).max(200).optional(),
 });
 
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
 	if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 	const parsed = decisionSchema.safeParse(await request.json().catch(() => null));
 	if (!parsed.success) return badRequest("Invalid sign-in request");
-	const { decision, stepUpToken } = parsed.data;
+	const { decision, canApproveOwnSends, stepUpToken } = parsed.data;
 	const origin = oauthOrigin(env, request);
 	const client = await getOAuthClient(env, parsed.data.request.client_id);
 	const checked = checkAuthorizationRequest(parsed.data.request, client, origin);
@@ -45,11 +46,13 @@ export async function POST(request: Request) {
 	const needsMailbox = mcpScopesNeedMailbox(scopes);
 	if (!scopes.length) return badRequest("Choose at least one permission");
 	if (needsMailbox && !mailboxIds.length) return badRequest("Choose a mailbox for mail permissions");
+	if (canApproveOwnSends && !scopes.includes("mcp:request-send")) return badRequest("Give this key the mcp:request-send tool first");
 	if ((await readableMailboxIds(getDb(env), user, mailboxIds)).length !== mailboxIds.length) return NextResponse.json({ error: "Mailbox not found" }, { status: 403 });
-	if (needsMailbox) {
-		const refused = await requireMailGrantConfirmation(env, request, user.id, stepUpToken);
+	// Approving its own sends is off unless ticked, and takes the confirmation Settings asks for that switch.
+	if (needsMailbox || canApproveOwnSends) {
+		const refused = await requireMailGrantConfirmation(env, request, user.id, stepUpToken, canApproveOwnSends ? "mcp_key.approve_own_sends" : undefined);
 		if (refused) return refused;
 	}
-	const code = await createAuthorizationCode(env, { clientId: client.id, userId: user.id, redirectUri, codeChallenge, scopes, mailboxIds, resource });
+	const code = await createAuthorizationCode(env, { clientId: client.id, userId: user.id, redirectUri, codeChallenge, scopes, mailboxIds, resource, canApproveOwnSends });
 	return NextResponse.json({ redirect: redirectWith(redirectUri, { code, state, iss: origin }) });
 }

@@ -18,6 +18,7 @@ CREATE TABLE "oauth_authorization_codes" (
 	"scopes" text NOT NULL,
 	"mailbox_ids" text NOT NULL,
 	"resource" text,
+	"can_approve_own_sends" boolean DEFAULT false NOT NULL,
 	"expires_at" bigint NOT NULL,
 	"created_at" bigint NOT NULL
 );

@@ -17,10 +17,10 @@ export async function readableMailboxIds(db: AppDatabase, user: SessionUser, mai
 }
 
 /** Creates an MCP key limited to the given mailboxes. The full key is returned once and never stored. */
-export async function createMcpKey(db: AppDatabase, input: { userId: string; name: string; scopes: readonly McpScope[]; mailboxIds: readonly string[] }) {
+export async function createMcpKey(db: AppDatabase, input: { userId: string; name: string; scopes: readonly McpScope[]; mailboxIds: readonly string[]; canApproveOwnSends?: boolean }) {
 	const { fullKey, prefix, hash, sha256 } = await generateApiKey();
 	const id = newId("key");
-	await db.insert(apiKeys).values({ id, kind: "mcp", userId: input.userId, name: input.name, prefix, keyHash: hash, keySha256: sha256, scopes: scopesToJson([...new Set(input.scopes)]) });
+	await db.insert(apiKeys).values({ id, kind: "mcp", userId: input.userId, name: input.name, prefix, keyHash: hash, keySha256: sha256, scopes: scopesToJson([...new Set(input.scopes)]), canApproveOwnSends: input.canApproveOwnSends ?? false });
 	if (input.mailboxIds.length) await db.insert(mcpKeyMailboxes).values(input.mailboxIds.map((mailboxId) => ({ keyId: id, mailboxId })));
 	return { id, prefix, key: fullKey };
 }
