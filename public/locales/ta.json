@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} ஐ Mailflare உடன் இணைக்கவா?",
+	"oauth.consent.description": "{client} உங்கள் அஞ்சலை {email} ஆக பயன்படுத்த விரும்புகிறது. அது என்ன செய்யலாம், எந்த அஞ்சல்பெட்டிகளைப் பயன்படுத்தலாம் என்பதைத் தேர்ந்தெடுக்கவும்.",
+	"oauth.consent.returnTo": "தேர்ந்தெடுத்த பின் நீங்கள் {host} க்குத் திரும்புவீர்கள்.",
+	"oauth.consent.keyNotice": "அனுமதித்தால் {name} என்ற MCP விசை சேர்க்கப்படும். அமைப்புகளில் API விசைகள் பகுதியில் எப்போது வேண்டுமானாலும் அதைப் பார்க்கலாம் அல்லது ரத்துசெய்யலாம்.",
+	"oauth.consent.approve": "அனுமதி",
+	"oauth.consent.approving": "இணைக்கிறது…",
+	"oauth.consent.deny": "ரத்துசெய்",
+	"oauth.consent.failed": "இணைப்பை முடிக்க முடியவில்லை. உங்களை இங்கே அனுப்பிய செயலியிலிருந்து மீண்டும் தொடங்கவும்.",
+	"oauth.consent.invalidTitle": "இந்த இணைப்பு இணைப்பு வேலை செய்யவில்லை",
+	"oauth.consent.invalidDescription": "உங்களை இங்கே அனுப்பிய செயலி இந்த Mailflare அறியாத உள்நுழைவு இணைப்பைத் தந்தது. அந்தச் செயலியிலிருந்து மீண்டும் இணைக்கவும்."
 }

@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} ని Mailflare కి కనెక్ట్ చేయాలా?",
+	"oauth.consent.description": "{client} మీ మెయిల్‌ను {email} గా ఉపయోగించాలనుకుంటోంది. అది ఏమి చేయవచ్చో, ఏ మెయిల్‌బాక్స్‌లు ఉపయోగించవచ్చో ఎంచుకోండి.",
+	"oauth.consent.returnTo": "ఎంచుకున్న తర్వాత మీరు {host} కి తిరిగి వెళ్తారు.",
+	"oauth.consent.keyNotice": "అనుమతిస్తే {name} అనే MCP కీ జోడించబడుతుంది. సెట్టింగ్‌లలో API కీల కింద ఎప్పుడైనా దాన్ని చూడవచ్చు లేదా రద్దు చేయవచ్చు.",
+	"oauth.consent.approve": "అనుమతించు",
+	"oauth.consent.approving": "కనెక్ట్ అవుతోంది…",
+	"oauth.consent.deny": "రద్దు చేయి",
+	"oauth.consent.failed": "కనెక్షన్ పూర్తి కాలేదు. మిమ్మల్ని ఇక్కడికి పంపిన యాప్ నుండి మళ్లీ ప్రారంభించండి.",
+	"oauth.consent.invalidTitle": "ఈ కనెక్షన్ లింక్ పని చేయడం లేదు",
+	"oauth.consent.invalidDescription": "మిమ్మల్ని ఇక్కడికి పంపిన యాప్ ఈ Mailflare గుర్తించని సైన్-ఇన్ లింక్ ఇచ్చింది. ఆ యాప్ నుండి మళ్లీ కనెక్ట్ చేయండి."
 }

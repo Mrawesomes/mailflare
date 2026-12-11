@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} ಅನ್ನು Mailflare ಗೆ ಸಂಪರ್ಕಿಸಬೇಕೆ?",
+	"oauth.consent.description": "{client} ನಿಮ್ಮ ಮೇಲ್ ಅನ್ನು {email} ಆಗಿ ಬಳಸಲು ಬಯಸುತ್ತದೆ. ಅದು ಏನು ಮಾಡಬಹುದು ಮತ್ತು ಯಾವ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗಳನ್ನು ಬಳಸಬಹುದು ಎಂದು ಆರಿಸಿ.",
+	"oauth.consent.returnTo": "ಆರಿಸಿದ ನಂತರ ನೀವು {host} ಗೆ ಹಿಂತಿರುಗುತ್ತೀರಿ.",
+	"oauth.consent.keyNotice": "ಅನುಮತಿಸಿದರೆ {name} ಹೆಸರಿನ MCP ಕೀ ಸೇರುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ API ಕೀಗಳ ಅಡಿಯಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಅದನ್ನು ನೋಡಬಹುದು ಅಥವಾ ರದ್ದುಮಾಡಬಹುದು.",
+	"oauth.consent.approve": "ಅನುಮತಿಸಿ",
+	"oauth.consent.approving": "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…",
+	"oauth.consent.deny": "ರದ್ದುಮಾಡಿ",
+	"oauth.consent.failed": "ಸಂಪರ್ಕ ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮನ್ನು ಇಲ್ಲಿಗೆ ಕಳುಹಿಸಿದ ಆ್ಯಪ್‌ನಿಂದ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.",
+	"oauth.consent.invalidTitle": "ಈ ಸಂಪರ್ಕ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ",
+	"oauth.consent.invalidDescription": "ನಿಮ್ಮನ್ನು ಇಲ್ಲಿಗೆ ಕಳುಹಿಸಿದ ಆ್ಯಪ್ ಈ Mailflare ಗುರುತಿಸದ ಸೈನ್-ಇನ್ ಲಿಂಕ್ ನೀಡಿದೆ. ಆ ಆ್ಯಪ್‌ನಿಂದ ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ."
 }

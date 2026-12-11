@@ -1,6 +1,6 @@
 import { inArray, lt } from "drizzle-orm";
 import { getDb } from "@/db";
-import { loginChallenges, passkeyEnrollmentGrants, passwordResetTokens, sessions } from "@/db/schema";
+import { loginChallenges, oauthAuthorizationCodes, passkeyEnrollmentGrants, passwordResetTokens, sessions } from "@/db/schema";
 
 /** Under D1's 100 bound parameters per statement. */
 const BATCH_SIZE = 90;
@@ -8,8 +8,8 @@ const BATCH_SIZE = 90;
 const MAX_BATCHES_PER_TABLE = 50;
 
 /**
- * Deletes sessions, login challenges, password reset tokens and passkey
- * enrolment links that expired before `now`. Nothing reads them after expiry,
+ * Deletes sessions, login challenges, password reset tokens, passkey
+ * enrolment links and MCP sign-in codes that expired before `now`. Nothing reads them after expiry,
  * and without this every login not ended by a logout leaves a row forever.
  * Deleting a session also removes its push subscription (cascade), as logout does.
  * Runs from the daily scheduled handler; one table failing does not stop the rest.
@@ -21,6 +21,7 @@ export async function purgeExpiredAuthRows(env: CloudflareEnv, now = new Date())
 		["login_challenges", loginChallenges],
 		["password_reset_tokens", passwordResetTokens],
 		["passkey_enrollment_grants", passkeyEnrollmentGrants],
+		["oauth_authorization_codes", oauthAuthorizationCodes],
 	] as const;
 	for (const [name, table] of tables) {
 		try {

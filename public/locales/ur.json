@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "کیا {client} کو Mailflare سے جوڑیں؟",
+	"oauth.consent.description": "{client} آپ کی میل کو {email} کے طور پر استعمال کرنا چاہتا ہے۔ منتخب کریں کہ یہ کیا کر سکتا ہے اور کون سے میل باکس استعمال کر سکتا ہے۔",
+	"oauth.consent.returnTo": "منتخب کرنے کے بعد آپ {host} پر واپس جائیں گے۔",
+	"oauth.consent.keyNotice": "اجازت دینے سے {name} نام کی ایک MCP کلید شامل ہو جائے گی۔ آپ اسے ترتیبات میں API کلیدوں کے تحت کسی بھی وقت دیکھ یا منسوخ کر سکتے ہیں۔",
+	"oauth.consent.approve": "اجازت دیں",
+	"oauth.consent.approving": "جوڑا جا رہا ہے…",
+	"oauth.consent.deny": "منسوخ کریں",
+	"oauth.consent.failed": "جوڑنا مکمل نہیں ہو سکا۔ جس ایپ نے آپ کو یہاں بھیجا، وہیں سے دوبارہ شروع کریں۔",
+	"oauth.consent.invalidTitle": "یہ جوڑنے کا لنک کام نہیں کر رہا",
+	"oauth.consent.invalidDescription": "جس ایپ نے آپ کو یہاں بھیجا اس نے ایسا سائن اِن لنک دیا جسے یہ Mailflare نہیں پہچانتا۔ اسی ایپ سے دوبارہ جوڑیں۔"
 }

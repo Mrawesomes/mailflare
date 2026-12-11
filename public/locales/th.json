@@ -3357,5 +3357,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "เชื่อมต่อ {client} กับ Mailflare ไหม",
+	"oauth.consent.description": "{client} ต้องการใช้อีเมลของคุณในนาม {email} เลือกสิ่งที่อนุญาตให้ทำและกล่องจดหมายที่ใช้ได้",
+	"oauth.consent.returnTo": "เมื่อเลือกแล้ว คุณจะกลับไปที่ {host}",
+	"oauth.consent.keyNotice": "การอนุญาตจะเพิ่มคีย์ MCP ชื่อ {name} คุณดูหรือเพิกถอนได้ทุกเมื่อในการตั้งค่า ส่วนคีย์ API",
+	"oauth.consent.approve": "อนุญาต",
+	"oauth.consent.approving": "กำลังเชื่อมต่อ…",
+	"oauth.consent.deny": "ยกเลิก",
+	"oauth.consent.failed": "เชื่อมต่อไม่สำเร็จ เริ่มใหม่จากแอปที่ส่งคุณมาที่นี่",
+	"oauth.consent.invalidTitle": "ลิงก์เชื่อมต่อนี้ใช้ไม่ได้",
+	"oauth.consent.invalidDescription": "แอปที่ส่งคุณมาที่นี่ให้ลิงก์ลงชื่อเข้าใช้ที่ Mailflare นี้ไม่รู้จัก เริ่มเชื่อมต่อใหม่จากแอปนั้น"
 }

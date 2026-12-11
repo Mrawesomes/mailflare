@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Unganisha {client} na Mailflare?",
+	"oauth.consent.description": "{client} inataka kutumia barua pepe yako kama {email}. Chagua inachoruhusiwa kufanya na visanduku vya barua inavyoweza kutumia.",
+	"oauth.consent.returnTo": "Ukishachagua, utarudi {host}.",
+	"oauth.consent.keyNotice": "Kuruhusu kunaongeza ufunguo wa MCP unaoitwa {name}. Unaweza kuuona au kuubatilisha wakati wowote katika Mipangilio, Funguo za API.",
+	"oauth.consent.approve": "Ruhusu",
+	"oauth.consent.approving": "Inaunganisha…",
+	"oauth.consent.deny": "Ghairi",
+	"oauth.consent.failed": "Imeshindwa kukamilisha muunganisho. Anza tena kutoka kwenye programu iliyokuleta hapa.",
+	"oauth.consent.invalidTitle": "Kiungo hiki cha muunganisho hakifanyi kazi",
+	"oauth.consent.invalidDescription": "Programu iliyokuleta hapa ilitoa kiungo cha kuingia ambacho Mailflare hii haikitambui. Anza kuunganisha tena kutoka kwenye programu hiyo."
 }

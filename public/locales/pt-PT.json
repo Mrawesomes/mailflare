@@ -3387,5 +3387,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Ligar {client} ao Mailflare?",
+	"oauth.consent.description": "{client} quer usar o seu correio como {email}. Escolha o que pode fazer e que caixas de correio pode usar.",
+	"oauth.consent.returnTo": "Depois de escolher, volta para {host}.",
+	"oauth.consent.keyNotice": "Ao permitir, é criada uma chave MCP chamada {name}. Pode vê-la ou revogá-la a qualquer momento em Definições, Chaves de API.",
+	"oauth.consent.approve": "Permitir",
+	"oauth.consent.approving": "A ligar…",
+	"oauth.consent.deny": "Cancelar",
+	"oauth.consent.failed": "Não foi possível concluir a ligação. Recomece a partir da aplicação que o trouxe aqui.",
+	"oauth.consent.invalidTitle": "Esta ligação não funciona",
+	"oauth.consent.invalidDescription": "A aplicação que o trouxe aqui enviou uma ligação de início de sessão que este Mailflare não reconhece. Volte a ligar a partir dessa aplicação."
 }

@@ -17,3 +17,16 @@ export const ADMIN_API_KEY_SCOPES = ["domains", "accounts", "mailboxes", "storag
 export const APP_PASSWORD_PROTOCOLS = ["jmap", "dav", "imap", "submission"] as const;
 
 export type AppPasswordScope = (typeof APP_PASSWORD_PROTOCOLS)[number];
+
+/** What an MCP key (`api_keys.kind = 'mcp'`) can be granted. Calendar scopes need no mailbox; the others do. */
+export const MCP_SCOPES = ["mcp:read", "mcp:draft", "mcp:organize", "mcp:request-send", "mcp:calendar-read", "mcp:calendar-write"] as const;
+
+export type McpScope = (typeof MCP_SCOPES)[number];
+
+export function isMcpScope(value: string): value is McpScope {
+	return (MCP_SCOPES as readonly string[]).includes(value);
+}
+
+export function mcpScopesNeedMailbox(scopes: readonly string[]): boolean {
+	return scopes.some((scope) => !scope.startsWith("mcp:calendar-"));
+}

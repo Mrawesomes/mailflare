@@ -3408,5 +3408,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Подключить {client} к Mailflare?",
+	"oauth.consent.description": "{client} хочет использовать вашу почту как {email}. Выберите, что ему можно делать и какие ящики использовать.",
+	"oauth.consent.returnTo": "После выбора вы вернётесь на {host}.",
+	"oauth.consent.keyNotice": "При разрешении будет добавлен ключ MCP с именем {name}. Его можно в любой момент посмотреть или отозвать в Настройках, раздел «Ключи API».",
+	"oauth.consent.approve": "Разрешить",
+	"oauth.consent.approving": "Подключение…",
+	"oauth.consent.deny": "Отмена",
+	"oauth.consent.failed": "Не удалось завершить подключение. Начните заново из приложения, которое вас сюда направило.",
+	"oauth.consent.invalidTitle": "Эта ссылка для подключения не работает",
+	"oauth.consent.invalidDescription": "Приложение, которое вас сюда направило, передало ссылку входа, которую этот Mailflare не знает. Начните подключение заново из этого приложения."
 }

@@ -3357,5 +3357,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client}을(를) Mailflare에 연결할까요?",
+	"oauth.consent.description": "{client}이(가) {email} 계정으로 메일을 사용하려고 합니다. 할 수 있는 작업과 사용할 메일함을 선택하세요.",
+	"oauth.consent.returnTo": "선택하면 {host}(으)로 돌아갑니다.",
+	"oauth.consent.keyNotice": "허용하면 {name}(이)라는 MCP 키가 추가됩니다. 설정의 API 키에서 언제든 확인하거나 취소할 수 있습니다.",
+	"oauth.consent.approve": "허용",
+	"oauth.consent.approving": "연결 중…",
+	"oauth.consent.deny": "취소",
+	"oauth.consent.failed": "연결을 완료하지 못했습니다. 이곳으로 보낸 앱에서 다시 시작하세요.",
+	"oauth.consent.invalidTitle": "이 연결 링크는 작동하지 않습니다",
+	"oauth.consent.invalidDescription": "이곳으로 보낸 앱이 이 Mailflare에서 알 수 없는 로그인 링크를 전달했습니다. 그 앱에서 다시 연결하세요."
 }

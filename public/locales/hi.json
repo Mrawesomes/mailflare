@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} को Mailflare से जोड़ें?",
+	"oauth.consent.description": "{client} आपके मेल को {email} के रूप में इस्तेमाल करना चाहता है। चुनें कि यह क्या कर सकता है और कौन से मेलबॉक्स इस्तेमाल कर सकता है।",
+	"oauth.consent.returnTo": "चुनने के बाद आप {host} पर वापस जाएंगे।",
+	"oauth.consent.keyNotice": "अनुमति देने पर {name} नाम की एक MCP कुंजी जुड़ जाएगी। आप इसे कभी भी सेटिंग्स में API कुंजियाँ के अंतर्गत देख या रद्द कर सकते हैं।",
+	"oauth.consent.approve": "अनुमति दें",
+	"oauth.consent.approving": "जोड़ा जा रहा है…",
+	"oauth.consent.deny": "रद्द करें",
+	"oauth.consent.failed": "कनेक्शन पूरा नहीं हो सका। जिस ऐप ने आपको यहाँ भेजा, वहीं से फिर शुरू करें।",
+	"oauth.consent.invalidTitle": "यह कनेक्शन लिंक काम नहीं कर रहा",
+	"oauth.consent.invalidDescription": "जिस ऐप ने आपको यहाँ भेजा, उसने ऐसा साइन-इन लिंक दिया जिसे यह Mailflare नहीं पहचानता। उसी ऐप से फिर से कनेक्ट करें।"
 }

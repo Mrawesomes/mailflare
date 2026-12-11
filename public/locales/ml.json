@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} Mailflare-ലേക്ക് ബന്ധിപ്പിക്കണോ?",
+	"oauth.consent.description": "{client} നിങ്ങളുടെ മെയിൽ {email} ആയി ഉപയോഗിക്കാൻ ആഗ്രഹിക്കുന്നു. അതിന് എന്തു ചെയ്യാമെന്നും ഏതു മെയിൽബോക്സുകൾ ഉപയോഗിക്കാമെന്നും തിരഞ്ഞെടുക്കുക.",
+	"oauth.consent.returnTo": "തിരഞ്ഞെടുത്ത ശേഷം നിങ്ങൾ {host}-ലേക്ക് മടങ്ങും.",
+	"oauth.consent.keyNotice": "അനുവദിച്ചാൽ {name} എന്ന പേരിൽ ഒരു MCP കീ ചേർക്കും. ക്രമീകരണങ്ങളിൽ API കീകൾ എന്നതിൽ എപ്പോൾ വേണമെങ്കിലും അത് കാണാനോ റദ്ദാക്കാനോ കഴിയും.",
+	"oauth.consent.approve": "അനുവദിക്കുക",
+	"oauth.consent.approving": "ബന്ധിപ്പിക്കുന്നു…",
+	"oauth.consent.deny": "റദ്ദാക്കുക",
+	"oauth.consent.failed": "ബന്ധിപ്പിക്കൽ പൂർത്തിയാക്കാനായില്ല. നിങ്ങളെ ഇവിടേക്ക് അയച്ച ആപ്പിൽ നിന്ന് വീണ്ടും തുടങ്ങുക.",
+	"oauth.consent.invalidTitle": "ഈ കണക്ഷൻ ലിങ്ക് പ്രവർത്തിക്കുന്നില്ല",
+	"oauth.consent.invalidDescription": "നിങ്ങളെ ഇവിടേക്ക് അയച്ച ആപ്പ് ഈ Mailflare തിരിച്ചറിയാത്ത സൈൻ-ഇൻ ലിങ്ക് നൽകി. ആ ആപ്പിൽ നിന്ന് വീണ്ടും ബന്ധിപ്പിക്കുക."
 }

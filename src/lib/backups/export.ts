@@ -109,6 +109,11 @@ export const INTERNAL_TABLES = [
 	// let an already-used undo token be replayed, and the table is rewritten by
 	// the installation that owns the tokens.
 	"message_action_undo_claims",
+	// MCP sign-in: authorization codes are single-use secrets that expire in five minutes, and client
+	// registrations are made again by the client itself (RFC 7591) the next time it signs in. The access a
+	// sign-in granted is an ordinary MCP key in api_keys, which backups already carry.
+	"oauth_authorization_codes",
+	"oauth_clients",
 ];
 
 /**

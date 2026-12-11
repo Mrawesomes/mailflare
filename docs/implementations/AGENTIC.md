@@ -139,6 +139,8 @@ Expose an MCP **server** for external clients; the built-in assistant calls the 
 
 OAuth discovery/authorization for clients without header-based credential setup is a later milestone. Follow the applicable MCP authorization specification rather than passing session cookies or Cloudflare admin tokens to clients.
 
+Status: OAuth sign-in for MCP is implemented in `src/lib/oauth/` (discovery, dynamic client registration, consent at `/oauth/authorize`, token and revocation under `/api/oauth/`). A sign-in mints an ordinary `mcp` key with the scopes and mailboxes the user approved, so revocation, mailbox allowlists and send review work exactly as for pasted keys. Admin scopes are not offered through sign-in.
+
 ## Architecture and storage
 
 Recommended architecture is a portable AI SDK service using existing Next.js streaming routes, with D1/SQLite persistence. Use Workers AI on Cloudflare and a configured server-side HTTP model provider on Docker. This avoids introducing a second mailbox database or two different chat persistence implementations.
@@ -250,4 +252,4 @@ The current implementation is **not yet a verified production release**. The fol
 - There is no separate immutable send-command/outbox table. A claimed approval calls the existing delivery service once, and an uncertain provider outcome remains `unknown` for manual reconciliation. This avoids automatic duplicate retries but does not provide transactional exactly-once delivery.
 - The assistant panel has a fixed width. Auto-draft cards can open, request a new draft through chat, or discard the current draft; richer tool progress, mobile accessibility review, and multi-mailbox selection in the MCP key UI remain to be completed. The MCP key API supports explicit scopes and mailbox allowlists; the UI supports scope selection for the current mailbox.
 - Optional sender/folder filters, suspicious-content scanning, intake-completion markers, model usage audit/budget reservation, and restore-time pause/reconciliation are not implemented. Default eligibility is limited to newly received inbox mail and skips known automated/self/spam/error cases.
-- MCP uses scoped Bearer keys for clients that can set headers. OAuth-based client authorization remains a later milestone.
+- MCP uses scoped Bearer keys. Clients that can set headers paste a key; clients that cannot sign in with OAuth, which mints the same kind of key.

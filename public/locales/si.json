@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} Mailflare වෙත සම්බන්ධ කරන්නද?",
+	"oauth.consent.description": "{client} ඔබේ තැපෑල {email} ලෙස භාවිත කිරීමට කැමතියි. එයට කළ හැකි දේ සහ භාවිත කළ හැකි තැපැල් පෙට්ටි තෝරන්න.",
+	"oauth.consent.returnTo": "තෝරාගත් පසු ඔබ {host} වෙත ආපසු යයි.",
+	"oauth.consent.keyNotice": "අවසර දීමෙන් {name} නමින් MCP යතුරක් එක් වේ. සැකසීම් තුළ API යතුරු යටතේ ඕනෑම වේලාවක එය බැලීමට හෝ අවලංගු කිරීමට හැකිය.",
+	"oauth.consent.approve": "අවසර දෙන්න",
+	"oauth.consent.approving": "සම්බන්ධ වෙමින්…",
+	"oauth.consent.deny": "අවලංගු කරන්න",
+	"oauth.consent.failed": "සම්බන්ධතාව සම්පූර්ණ කළ නොහැකි විය. ඔබව මෙහි එවූ යෙදුමෙන් නැවත ආරම්භ කරන්න.",
+	"oauth.consent.invalidTitle": "මෙම සම්බන්ධතා සබැඳිය ක්‍රියා නොකරයි",
+	"oauth.consent.invalidDescription": "ඔබව මෙහි එවූ යෙදුම මෙම Mailflare හඳුනා නොගන්නා පුරනය වීමේ සබැඳියක් ලබා දුන්නේය. එම යෙදුමෙන් නැවත සම්බන්ධ වන්න."
 }

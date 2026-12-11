@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} به Mailflare وصل شود؟",
+	"oauth.consent.description": "{client} می‌خواهد از ایمیل شما با عنوان {email} استفاده کند. انتخاب کنید چه کارهایی و کدام صندوق‌ها مجاز است.",
+	"oauth.consent.returnTo": "پس از انتخاب، به {host} برمی‌گردید.",
+	"oauth.consent.keyNotice": "با اجازه دادن، یک کلید MCP با نام {name} اضافه می‌شود. هر زمان می‌توانید آن را در تنظیمات، بخش کلیدهای API ببینید یا لغو کنید.",
+	"oauth.consent.approve": "اجازه",
+	"oauth.consent.approving": "در حال اتصال…",
+	"oauth.consent.deny": "لغو",
+	"oauth.consent.failed": "اتصال کامل نشد. از برنامه‌ای که شما را به اینجا فرستاد دوباره شروع کنید.",
+	"oauth.consent.invalidTitle": "این پیوند اتصال کار نمی‌کند",
+	"oauth.consent.invalidDescription": "برنامه‌ای که شما را به اینجا فرستاد پیوند ورودی داد که این Mailflare آن را نمی‌شناسد. اتصال را از همان برنامه دوباره شروع کنید."
 }

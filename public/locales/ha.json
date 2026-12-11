@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Haɗa {client} da Mailflare?",
+	"oauth.consent.description": "{client} na son amfani da imel ɗinka a matsayin {email}. Zaɓi abin da zai iya yi da akwatunan imel da zai iya amfani da su.",
+	"oauth.consent.returnTo": "Bayan ka zaɓa, za ka koma {host}.",
+	"oauth.consent.keyNotice": "Idan ka yarda, za a ƙara maɓallin MCP mai suna {name}. Kana iya gani ko soke shi a kowane lokaci a Saituna, ƙarƙashin maɓallan API.",
+	"oauth.consent.approve": "Yarda",
+	"oauth.consent.approving": "Ana haɗawa…",
+	"oauth.consent.deny": "Soke",
+	"oauth.consent.failed": "Ba a iya kammala haɗin ba. Sake farawa daga manhajar da ta turo ka nan.",
+	"oauth.consent.invalidTitle": "Wannan hanyar haɗi ba ta aiki",
+	"oauth.consent.invalidDescription": "Manhajar da ta turo ka nan ta ba da hanyar shiga da wannan Mailflare bai gane ba. Sake fara haɗi daga waccan manhajar."
 }

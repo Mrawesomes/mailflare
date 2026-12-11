@@ -117,6 +117,9 @@ const EXEMPT = {
 	"setup/prepare/route.ts": "first-run setup, refuses a database that already has tables",
 	"backups/recover/route.ts": "recovery after a failed restore, when no account may be left: proves a server secret and checks the origin",
 	"seed/route.ts": "development seeding, refuses outside a fresh dev database",
+	"oauth/register/route.ts": "MCP sign-in: open client registration (RFC 7591), no cookie authority to ride",
+	"oauth/token/route.ts": "MCP sign-in: proves a single-use code and its PKCE verifier, never the session cookie",
+	"oauth/revoke/route.ts": "MCP sign-in: proves the token being revoked (RFC 7009), never the session cookie",
 };
 const exemptReason = (relative) => Object.entries(EXEMPT).find(([prefix]) => relative === prefix || (prefix.endsWith("/") && relative.startsWith(prefix)))?.[1];
 // Handlers that read the session cookie themselves instead of through getCurrentUser must carry their own check.

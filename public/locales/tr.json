@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} Mailflare'e bağlansın mı?",
+	"oauth.consent.description": "{client}, postanızı {email} olarak kullanmak istiyor. Neler yapabileceğini ve hangi posta kutularını kullanabileceğini seçin.",
+	"oauth.consent.returnTo": "Seçiminizden sonra {host} adresine dönersiniz.",
+	"oauth.consent.keyNotice": "İzin verirseniz {name} adlı bir MCP anahtarı eklenir. Ayarlar'da API anahtarları altında istediğiniz zaman görebilir veya iptal edebilirsiniz.",
+	"oauth.consent.approve": "İzin ver",
+	"oauth.consent.approving": "Bağlanıyor…",
+	"oauth.consent.deny": "İptal",
+	"oauth.consent.failed": "Bağlantı tamamlanamadı. Sizi buraya yönlendiren uygulamadan yeniden başlayın.",
+	"oauth.consent.invalidTitle": "Bu bağlantı bağlantısı çalışmıyor",
+	"oauth.consent.invalidDescription": "Sizi buraya yönlendiren uygulama, bu Mailflare'in tanımadığı bir oturum açma bağlantısı verdi. O uygulamadan yeniden bağlanın."
 }

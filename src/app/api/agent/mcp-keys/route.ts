@@ -1,19 +1,19 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { agentSendApprovals, apiKeys, mcpKeyMailboxes } from "@/db/schema";
+import { apiKeys, mcpKeyMailboxes } from "@/db/schema";
 import { getEnv } from "@/lib/cloudflare";
 import { getCurrentUser } from "@/lib/auth/cookies";
-import { generateApiKey, parseScopes, scopesToJson } from "@/lib/api-keys";
-import { ADMIN_API_KEY_SCOPES } from "@/lib/api/scopes";
-import { getMailboxAccessLevel } from "@/lib/mailboxes/access";
-import { newId } from "@/lib/ids";
+import { parseScopes } from "@/lib/api-keys";
+import { ADMIN_API_KEY_SCOPES, MCP_SCOPES, mcpScopesNeedMailbox } from "@/lib/api/scopes";
+import { createMcpKey, deleteMcpKey, readableMailboxIds } from "@/lib/mcp/keys";
+import { requireMailGrantConfirmation } from "@/lib/mcp/mail-grant";
 import { hasValidSessionMutationOrigin } from "@/lib/auth/origin";
 import { getSessionTokenFromRequestHeaders } from "@/lib/auth/session";
 import { consumeStepUpGrant } from "@/lib/auth/webauthn/grants";
 import { authError } from "@/lib/http/auth-error";
 
-const createSchema = z.object({ name: z.string().trim().min(1).max(100), mailboxIds: z.array(z.string()).max(30), stepUpToken: z.string().min(8).max(200).optional(), scopes: z.array(z.enum(["mcp:read", "mcp:draft", "mcp:organize", "mcp:request-send", "mcp:calendar-read", "mcp:calendar-write"])).min(1) });
+const createSchema = z.object({ name: z.string().trim().min(1).max(100), mailboxIds: z.array(z.string()).max(30), stepUpToken: z.string().min(8).max(200).optional(), scopes: z.array(z.enum(MCP_SCOPES)).min(1) });
 const updateSchema = z.object({
 	id: z.string().min(1),
 	canApproveOwnSends: z.boolean(),
@@ -41,19 +41,15 @@ export async function POST(request: Request) {
 	if (!parsed.success) return Response.json({ error: "Invalid key request" }, { status: 400 });
 	const db = getDb(env);
 	const mailboxIds = [...new Set(parsed.data.mailboxIds)];
-	if (!mailboxIds.length && parsed.data.scopes.some((scope) => !scope.startsWith("mcp:calendar-"))) return Response.json({ error: "Choose a mailbox for mail permissions" }, { status: 400 });
-	for (const mailboxId of mailboxIds) if (!(await getMailboxAccessLevel(db, user, mailboxId))?.canRead) return Response.json({ error: "Mailbox not found" }, { status: 403 });
-	// Same rule as personal API keys: anything that reaches mail needs a fresh confirmation.
-	if (parsed.data.scopes.some((scope) => !scope.startsWith("mcp:calendar-"))) {
-		const sessionToken = getSessionTokenFromRequestHeaders(request);
-		if (!parsed.data.stepUpToken || !sessionToken) return authError("verification_required", 400);
-		if (!(await consumeStepUpGrant(env, { token: parsed.data.stepUpToken, userId: user.id, sessionToken, action: "api_key.create" }))) return authError("verification_required", 401);
+	const needsMailbox = mcpScopesNeedMailbox(parsed.data.scopes);
+	if (!mailboxIds.length && needsMailbox) return Response.json({ error: "Choose a mailbox for mail permissions" }, { status: 400 });
+	if ((await readableMailboxIds(db, user, mailboxIds)).length !== mailboxIds.length) return Response.json({ error: "Mailbox not found" }, { status: 403 });
+	if (needsMailbox) {
+		const refused = await requireMailGrantConfirmation(env, request, user.id, parsed.data.stepUpToken);
+		if (refused) return refused;
 	}
-	const { fullKey, prefix, hash, sha256 } = await generateApiKey();
-	const id = newId("key");
-	await db.insert(apiKeys).values({ id, kind: "mcp", userId: user.id, name: parsed.data.name, prefix, keyHash: hash, keySha256: sha256, scopes: scopesToJson([...new Set(parsed.data.scopes)]) });
-	if (mailboxIds.length) await db.insert(mcpKeyMailboxes).values(mailboxIds.map((mailboxId) => ({ keyId: id, mailboxId })));
-	return Response.json({ id, name: parsed.data.name, prefix, key: fullKey, mailboxIds, scopes: parsed.data.scopes });
+	const { id, prefix, key } = await createMcpKey(db, { userId: user.id, name: parsed.data.name, scopes: parsed.data.scopes, mailboxIds });
+	return Response.json({ id, name: parsed.data.name, prefix, key, mailboxIds, scopes: parsed.data.scopes });
 }
 
 export async function PATCH(request: Request) {
@@ -90,7 +86,6 @@ export async function DELETE(request: Request) {
 	if (!id) return Response.json({ error: "Key required" }, { status: 400 });
 	const [owned] = await getDb(env).select({ id: apiKeys.id }).from(apiKeys).where(and(eq(apiKeys.id, id), eq(apiKeys.userId, user.id), eq(apiKeys.kind, "mcp"))).limit(1);
 	if (!owned) return Response.json({ error: "Key not found" }, { status: 404 });
-	await getDb(env).update(agentSendApprovals).set({ status: "cancelled" }).where(and(eq(agentSendApprovals.requestKeyId, id), eq(agentSendApprovals.status, "pending")));
-	await getDb(env).delete(apiKeys).where(and(eq(apiKeys.id, id), eq(apiKeys.userId, user.id), eq(apiKeys.kind, "mcp")));
+	await deleteMcpKey(getDb(env), id, user.id);
 	return Response.json({ ok: true });
 }

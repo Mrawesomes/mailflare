@@ -3343,5 +3343,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Hubungkan {client} ke Mailflare?",
+	"oauth.consent.description": "{client} ingin memakai email Anda sebagai {email}. Pilih apa yang boleh dilakukannya dan kotak surat mana yang boleh dipakai.",
+	"oauth.consent.returnTo": "Setelah memilih, Anda kembali ke {host}.",
+	"oauth.consent.keyNotice": "Mengizinkan akan menambahkan kunci MCP bernama {name}. Anda bisa melihat atau mencabutnya kapan saja di Pengaturan, Kunci API.",
+	"oauth.consent.approve": "Izinkan",
+	"oauth.consent.approving": "Menghubungkan…",
+	"oauth.consent.deny": "Batal",
+	"oauth.consent.failed": "Tidak dapat menyelesaikan koneksi. Mulai lagi dari aplikasi yang mengirim Anda ke sini.",
+	"oauth.consent.invalidTitle": "Tautan koneksi ini tidak berfungsi",
+	"oauth.consent.invalidDescription": "Aplikasi yang mengirim Anda ke sini memberi tautan masuk yang tidak dikenali Mailflare ini. Mulai koneksi lagi dari aplikasi tersebut."
 }

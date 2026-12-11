@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} koppelen aan Mailflare?",
+	"oauth.consent.description": "{client} wil je mail gebruiken als {email}. Kies wat het mag doen en welke postvakken het mag gebruiken.",
+	"oauth.consent.returnTo": "Na je keuze ga je terug naar {host}.",
+	"oauth.consent.keyNotice": "Toestaan voegt een MCP-sleutel toe met de naam {name}. Je kunt hem altijd bekijken of intrekken via Instellingen, API-sleutels.",
+	"oauth.consent.approve": "Toestaan",
+	"oauth.consent.approving": "Koppelen…",
+	"oauth.consent.deny": "Annuleren",
+	"oauth.consent.failed": "Koppelen is niet gelukt. Begin opnieuw in de app die je hierheen stuurde.",
+	"oauth.consent.invalidTitle": "Deze koppellink werkt niet",
+	"oauth.consent.invalidDescription": "De app die je hierheen stuurde gaf een aanmeldlink die deze Mailflare niet herkent. Begin opnieuw met koppelen in die app."
 }

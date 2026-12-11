@@ -674,6 +674,19 @@
         "ALTER TABLE `meeting_links` ADD CONSTRAINT `meeting_links_user_id_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE cascade ON UPDATE no action;",
         "CREATE INDEX `meeting_links_event_idx` ON `meeting_links` (`event_id`);"
       ]
+    },
+    {
+      "name": "0046_add_oauth_clients.sql",
+      "statements": [
+        "CREATE TABLE `oauth_clients` (\n\t`id` varchar(191) NOT NULL,\n\t`name` longtext NOT NULL,\n\t`redirect_uris` longtext NOT NULL,\n\t`created_at` bigint NOT NULL,\n\t`last_used_at` bigint,\n\tCONSTRAINT `oauth_clients_id` PRIMARY KEY(`id`)\n);",
+        "CREATE INDEX `oauth_clients_created_idx` ON `oauth_clients` (`created_at`);",
+        "CREATE TABLE `oauth_authorization_codes` (\n\t`id` varchar(191) NOT NULL,\n\t`client_id` varchar(191) NOT NULL,\n\t`user_id` varchar(191) NOT NULL,\n\t`redirect_uri` longtext NOT NULL,\n\t`code_challenge` longtext NOT NULL,\n\t`scopes` longtext NOT NULL,\n\t`mailbox_ids` longtext NOT NULL,\n\t`resource` longtext,\n\t`expires_at` bigint NOT NULL,\n\t`created_at` bigint NOT NULL,\n\tCONSTRAINT `oauth_authorization_codes_id` PRIMARY KEY(`id`)\n);",
+        "ALTER TABLE `oauth_authorization_codes` ADD CONSTRAINT `oauth_authorization_codes_client_id_oauth_clients_id_fk` FOREIGN KEY (`client_id`) REFERENCES `oauth_clients`(`id`) ON DELETE cascade ON UPDATE no action;",
+        "ALTER TABLE `oauth_authorization_codes` ADD CONSTRAINT `oauth_authorization_codes_user_id_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE cascade ON UPDATE no action;",
+        "CREATE INDEX `oauth_authorization_codes_client_idx` ON `oauth_authorization_codes` (`client_id`);",
+        "CREATE INDEX `oauth_authorization_codes_user_idx` ON `oauth_authorization_codes` (`user_id`);",
+        "CREATE INDEX `oauth_authorization_codes_expires_idx` ON `oauth_authorization_codes` (`expires_at`);"
+      ]
     }
   ]
 }

@@ -3343,5 +3343,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Kết nối {client} với Mailflare?",
+	"oauth.consent.description": "{client} muốn dùng thư của bạn với tư cách {email}. Hãy chọn những việc nó được làm và những hộp thư nó được dùng.",
+	"oauth.consent.returnTo": "Sau khi chọn, bạn sẽ quay lại {host}.",
+	"oauth.consent.keyNotice": "Cho phép sẽ thêm một khóa MCP tên {name}. Bạn có thể xem hoặc thu hồi bất cứ lúc nào trong Cài đặt, mục Khóa API.",
+	"oauth.consent.approve": "Cho phép",
+	"oauth.consent.approving": "Đang kết nối…",
+	"oauth.consent.deny": "Hủy",
+	"oauth.consent.failed": "Không thể hoàn tất kết nối. Hãy bắt đầu lại từ ứng dụng đã đưa bạn đến đây.",
+	"oauth.consent.invalidTitle": "Liên kết kết nối này không dùng được",
+	"oauth.consent.invalidDescription": "Ứng dụng đã đưa bạn đến đây cung cấp liên kết đăng nhập mà Mailflare này không nhận ra. Hãy kết nối lại từ ứng dụng đó."
 }

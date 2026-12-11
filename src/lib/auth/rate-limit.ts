@@ -49,3 +49,17 @@ export async function allowLoginAttempt(env: CloudflareEnv, request: Request): P
 		return true;
 	}
 }
+
+/**
+ * MCP sign-in endpoints that anyone can call (client registration, code exchange, revocation) share the login
+ * limiter under their own key, so a script cannot fill the client table or guess codes at speed.
+ */
+export async function allowOAuthAttempt(env: CloudflareEnv, request: Request): Promise<boolean> {
+	if (!env.LOGIN_RATE_LIMIT) return true;
+	try {
+		return (await env.LOGIN_RATE_LIMIT.limit({ key: `oauth:${clientRateLimitKey(request)}` })).success;
+	} catch (error) {
+		console.warn("OAuth rate limiter unavailable", error);
+		return true;
+	}
+}

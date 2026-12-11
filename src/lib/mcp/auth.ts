@@ -4,10 +4,9 @@ import { apiKeys, mcpKeyMailboxes, users } from "@/db/schema";
 import { parseScopes } from "@/lib/api-keys";
 import { findApiKeyForSecret } from "@/lib/api/find-api-key";
 import { getMailboxAccessLevel } from "@/lib/mailboxes/access";
-import { ADMIN_API_KEY_SCOPES } from "@/lib/api/scopes";
+import { ADMIN_API_KEY_SCOPES, isMcpScope } from "@/lib/api/scopes";
 import type { McpPrincipal } from "./types";
 
-const MCP_SCOPES = new Set(["mcp:read", "mcp:draft", "mcp:organize", "mcp:request-send", "mcp:calendar-read", "mcp:calendar-write"]);
 const ADMIN_SCOPES = new Set<string>(ADMIN_API_KEY_SCOPES);
 
 export async function authenticateMcpRequest(env: CloudflareEnv, request: Request): Promise<McpPrincipal | null> {
@@ -20,7 +19,7 @@ export async function authenticateMcpRequest(env: CloudflareEnv, request: Reques
 	const candidate = await findApiKeyForSecret(db, key, { kind: "mcp" });
 	if (candidate) {
 		const allScopes = parseScopes(candidate.scopes);
-		const isMailKey = allScopes.length > 0 && allScopes.every((scope) => MCP_SCOPES.has(scope));
+		const isMailKey = allScopes.length > 0 && allScopes.every(isMcpScope);
 		const isAdminKey = allScopes.length > 0 && allScopes.every((scope) => ADMIN_SCOPES.has(scope));
 		if (!isMailKey && !isAdminKey) return null;
 		const [user] = await db.select().from(users).where(eq(users.id, candidate.userId)).limit(1);

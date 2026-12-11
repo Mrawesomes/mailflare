@@ -3366,5 +3366,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} ला Mailflare शी जोडायचे?",
+	"oauth.consent.description": "{client} तुमचा मेल {email} म्हणून वापरू इच्छितो. तो काय करू शकतो आणि कोणते मेलबॉक्स वापरू शकतो ते निवडा.",
+	"oauth.consent.returnTo": "निवडल्यानंतर तुम्ही {host} वर परत जाल.",
+	"oauth.consent.keyNotice": "परवानगी दिल्यास {name} नावाची MCP की जोडली जाईल. सेटिंग्जमधील API की विभागात तुम्ही ती कधीही पाहू किंवा रद्द करू शकता.",
+	"oauth.consent.approve": "परवानगी द्या",
+	"oauth.consent.approving": "जोडत आहे…",
+	"oauth.consent.deny": "रद्द करा",
+	"oauth.consent.failed": "जोडणी पूर्ण होऊ शकली नाही. ज्या अ‍ॅपने तुम्हाला इथे पाठवले तिथून पुन्हा सुरू करा.",
+	"oauth.consent.invalidTitle": "ही जोडणी लिंक काम करत नाही",
+	"oauth.consent.invalidDescription": "ज्या अ‍ॅपने तुम्हाला इथे पाठवले त्याने अशी साइन-इन लिंक दिली जी हे Mailflare ओळखत नाही. त्या अ‍ॅपमधून पुन्हा जोडा."
 }

@@ -3343,5 +3343,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "{client} を Mailflare に接続しますか？",
+	"oauth.consent.description": "{client} が {email} としてあなたのメールを使おうとしています。許可する操作と使えるメールボックスを選んでください。",
+	"oauth.consent.returnTo": "選択後、{host} に戻ります。",
+	"oauth.consent.keyNotice": "許可すると {name} という MCP キーが追加されます。設定の API キーでいつでも確認・取り消しできます。",
+	"oauth.consent.approve": "許可",
+	"oauth.consent.approving": "接続中…",
+	"oauth.consent.deny": "キャンセル",
+	"oauth.consent.failed": "接続を完了できませんでした。ここに案内したアプリからやり直してください。",
+	"oauth.consent.invalidTitle": "この接続リンクは使えません",
+	"oauth.consent.invalidDescription": "ここに案内したアプリが、この Mailflare では認識できないサインインリンクを渡しました。そのアプリから接続をやり直してください。"
 }

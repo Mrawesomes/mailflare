@@ -3387,5 +3387,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "Collegare {client} a Mailflare?",
+	"oauth.consent.description": "{client} vuole usare la tua posta come {email}. Scegli cosa può fare e quali caselle può usare.",
+	"oauth.consent.returnTo": "Dopo la scelta tornerai su {host}.",
+	"oauth.consent.keyNotice": "Consentendo si aggiunge una chiave MCP chiamata {name}. Puoi vederla o revocarla quando vuoi in Impostazioni, Chiavi API.",
+	"oauth.consent.approve": "Consenti",
+	"oauth.consent.approving": "Collegamento…",
+	"oauth.consent.deny": "Annulla",
+	"oauth.consent.failed": "Impossibile completare il collegamento. Ricomincia dall’app che ti ha mandato qui.",
+	"oauth.consent.invalidTitle": "Questo link di collegamento non funziona",
+	"oauth.consent.invalidDescription": "L’app che ti ha mandato qui ha fornito un link di accesso che questo Mailflare non riconosce. Ricomincia il collegamento da quell’app."
 }

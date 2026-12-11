@@ -3343,5 +3343,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "要将 {client} 连接到 Mailflare 吗？",
+	"oauth.consent.description": "{client} 想以 {email} 的身份使用你的邮件。请选择它能做什么以及能使用哪些邮箱。",
+	"oauth.consent.returnTo": "选择后，你将返回 {host}。",
+	"oauth.consent.keyNotice": "允许后会添加一个名为 {name} 的 MCP 密钥。你可以随时在设置的 API 密钥中查看或撤销它。",
+	"oauth.consent.approve": "允许",
+	"oauth.consent.approving": "正在连接…",
+	"oauth.consent.deny": "取消",
+	"oauth.consent.failed": "无法完成连接。请从把你带到这里的应用重新开始。",
+	"oauth.consent.invalidTitle": "此连接链接无效",
+	"oauth.consent.invalidDescription": "把你带到这里的应用提供了此 Mailflare 无法识别的登录链接。请从该应用重新连接。"
 }

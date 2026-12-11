@@ -3450,5 +3450,15 @@
 	"system.app.noSettings": "This app has no settings of its own.",
 	"system.app.notFound": "This app is not in this build.",
 	"system.app.off": "{name} is off. You can set it up now and switch it on when you are ready.",
-	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy."
+	"system.pinned": "Version {version} is chosen. The next build fetches it and runs its migrations after the deploy.",
+	"oauth.consent.title": "هل تريد ربط {client} بـ Mailflare؟",
+	"oauth.consent.description": "يريد {client} استخدام بريدك بصفتك {email}. اختر ما يمكنه فعله وصناديق البريد التي يمكنه استخدامها.",
+	"oauth.consent.returnTo": "بعد اختيارك ستعود إلى {host}.",
+	"oauth.consent.keyNotice": "السماح يضيف مفتاح MCP باسم {name}. يمكنك رؤيته أو إلغاؤه في أي وقت من الإعدادات ضمن مفاتيح API.",
+	"oauth.consent.approve": "سماح",
+	"oauth.consent.approving": "جارٍ الربط…",
+	"oauth.consent.deny": "إلغاء",
+	"oauth.consent.failed": "تعذّر إكمال الربط. ابدأ من جديد من التطبيق الذي أرسلك إلى هنا.",
+	"oauth.consent.invalidTitle": "رابط الربط هذا لا يعمل",
+	"oauth.consent.invalidDescription": "أرسل التطبيق رابط تسجيل دخول لا يتعرّف عليه Mailflare هذا. ابدأ الربط من جديد من ذلك التطبيق."
 }

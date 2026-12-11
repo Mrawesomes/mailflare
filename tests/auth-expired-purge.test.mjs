@@ -10,7 +10,7 @@ const outDir = mkdtempSync(join(root, "tests", ".tmp-auth-purge-"));
 after(() => rmSync(outDir, { recursive: true, force: true }));
 const mocks = {
 	"drizzle-orm": "export const lt=(c,v)=>({lt:[c,v]});export const inArray=(c,v)=>({inArray:[c,v]});",
-	"@/db/schema": "const t=(n)=>({__name:n,id:n+'.id',expiresAt:n+'.expiresAt'});export const sessions=t('sessions'),loginChallenges=t('login_challenges'),passwordResetTokens=t('password_reset_tokens'),passkeyEnrollmentGrants=t('passkey_enrollment_grants');",
+	"@/db/schema": "const t=(n)=>({__name:n,id:n+'.id',expiresAt:n+'.expiresAt'});export const sessions=t('sessions'),loginChallenges=t('login_challenges'),passwordResetTokens=t('password_reset_tokens'),passkeyEnrollmentGrants=t('passkey_enrollment_grants'),oauthAuthorizationCodes=t('oauth_authorization_codes');",
 	"@/db": `export function getDb(){return {
 		select(){return {from(table){return {where(condition){return {limit(n){
 			globalThis.__selects.push({table:table.__name,condition,limit:n});
@@ -49,7 +49,7 @@ test("only rows that expired before now are selected, per table", async () => {
 	setup({ sessions: 3, login_challenges: 1, password_reset_tokens: 2, passkey_enrollment_grants: 1 });
 	const now = new Date("2026-01-01T00:00:00Z");
 	await purgeExpiredAuthRows({}, now);
-	assert.deepEqual([...new Set(globalThis.__selects.map((entry) => entry.table))], ["sessions", "login_challenges", "password_reset_tokens", "passkey_enrollment_grants"]);
+	assert.deepEqual([...new Set(globalThis.__selects.map((entry) => entry.table))], ["sessions", "login_challenges", "password_reset_tokens", "passkey_enrollment_grants", "oauth_authorization_codes"]);
 	for (const { table, condition } of globalThis.__selects) assert.deepEqual(condition, { lt: [`${table}.expiresAt`, now] });
 	assert.equal(rowsDeleted("sessions"), 3);
 	assert.equal(rowsDeleted("passkey_enrollment_grants"), 1);

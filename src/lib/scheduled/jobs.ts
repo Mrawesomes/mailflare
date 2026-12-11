@@ -2,6 +2,7 @@ import { runAccountRetention } from "@/lib/accounts/deletion";
 import { runAppJobs } from "@/lib/apps/registers";
 import { runAgentMaintenance } from "@/lib/agent/maintenance";
 import { purgeExpiredAuthRows } from "@/lib/auth/purge";
+import { purgeUnusedOAuthClients } from "@/lib/oauth/store";
 import { runScheduledDatabaseBackup } from "@/lib/backups/runner";
 import { runDavChangeRetention } from "@/lib/dav/changes";
 import { runDeliverabilityDaily } from "@/lib/deliverability/daily";
@@ -46,6 +47,7 @@ export function dailyJobs(env: CloudflareEnv, now: Date): ScheduledJob[] {
 		{ name: "Scheduled backup", run: () => runScheduledDatabaseBackup(env, now) },
 		{ name: "Account retention", run: () => runAccountRetention(env, now) },
 		{ name: "Expired auth row purge", run: () => purgeExpiredAuthRows(env, now) },
+		{ name: "Unused MCP sign-in client purge", run: () => purgeUnusedOAuthClients(env, now) },
 		{ name: "Deliverability daily job", run: () => runDeliverabilityDaily(env, now) },
 		{ name: "Query planner statistics", run: () => refreshPlannerStatistics(env) },
 		{ name: "Plugin installation", run: () => installNewPlugins(env) },

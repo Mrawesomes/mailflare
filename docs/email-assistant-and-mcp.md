@@ -4,7 +4,22 @@ Use the built-in AI assistant, or connect your own AI tool through **MCP** (Mode
 
 ## Connect an external AI tool
 
-MCP mail tools need no AI provider in Mailflare.
+MCP mail tools need no AI provider in Mailflare. There are two ways to connect: sign in from the AI tool, or paste a key.
+
+### Sign in from the AI tool
+
+Use this for tools that add remote MCP servers by URL and sign you in themselves, such as custom connectors in Claude.
+
+1. In the AI tool, add a connector with the URL `https://<your-mailflare-origin>/mcp`. Leave any client ID and secret fields empty.
+2. The tool opens Mailflare. Sign in if asked.
+3. Choose what the tool may do and which mailboxes it may use, then select **Allow**. Mail permissions ask you to confirm your identity, as creating a key does.
+4. You go back to the tool, which is now connected.
+
+Allowing creates an MCP key named after the tool, with the permissions and mailboxes you chose. It appears in **Settings → API keys**, where you can revoke it at any time. Admin permissions are never offered through sign-in, and **Allow this key to approve its own sends** starts off, as for any key.
+
+Under the hood this follows the [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization): OAuth 2.1 with PKCE (S256), dynamic client registration, and discovery through `/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`. `/mcp` answers an unauthenticated request with a `WWW-Authenticate` header that points there. Access tokens do not expire; they last until you revoke the key. Registrations that never complete a sign-in are removed after a day.
+
+### Paste a key
 
 1. Open **Settings → API keys** and create a key with **Allow MCP access**.
 2. Choose the mailboxes and mail permissions.
@@ -154,6 +169,8 @@ Tokens are then stored with AES-256-GCM, so a leaked database or backup does not
 | No chat | No provider, or turned off | Check **Admin → Agent** |
 | Private model URL refused | App allows public HTTPS only | Use `AI_BASE_URL` |
 | MCP key sees no mail | Mailbox not selected or no permission | Create a key with the right mailboxes |
+| Sign-in shows "This connection link doesn't work" | The tool registered on another address, or its registration was removed | Remove the connector and add it again |
+| Tool shows a sign-in error | `APP_URL` does not match the address the tool uses | Set `APP_URL` to the public address of Mailflare |
 | MCP cannot send | By design | Confirm the review link |
 | Attachment not readable | PDF, image or Excel | Convert to a supported format |
 
