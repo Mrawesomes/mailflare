@@ -11,7 +11,7 @@ after(() => rmSync(outDir, { recursive: true, force: true }));
 
 await build({
 	entryPoints: {
-		processor: join(root, "src/lib/jmap/processor.ts"),
+		processor: join(root, "packages/plugin-app-email/src/jmap/processor.ts"),
 		database: join(root, "server/runtime/sqlite-database.ts"),
 		migrate: join(root, "server/runtime/migrate.ts"),
 		dbIndex: join(root, "src/db/index.ts"),
@@ -24,7 +24,7 @@ await build({
 	format: "esm",
 	target: "node22",
 	tsconfig: join(root, "tsconfig.json"),
-	external: ["better-sqlite3", "drizzle-orm", "drizzle-orm/*", "cloudflare:workers", "postal-mime", "mimetext"],
+	external: ["better-sqlite3", "drizzle-orm", "drizzle-orm/*", "cloudflare:workers", "postal-mime"],
 	logLevel: "silent",
 });
 

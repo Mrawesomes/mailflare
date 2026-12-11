@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { parse } from "node:url";
 import next from "next";
 import { WebSocketServer } from "ws";
-import { getSessionFromToken, getUserFromSession } from "@/lib/auth/session";
+import { getUserAndSessionId } from "@/lib/auth/session";
 import { getSessionTokenFromRequest } from "@/lib/realtime/utils";
 import { processInboundMessage } from "@/lib/email/inbound";
 import { processAgentDraftJob } from "@/lib/agent/jobs/utils";
@@ -13,7 +13,9 @@ import { processImportJob } from "@/lib/import/jobs";
 import { handleDavRequest, isDavPath } from "@/lib/dav/handler";
 import { guardMtaStsHost, hostnameOf, isMtaStsHost } from "@/lib/deliverability/mta-sts";
 import { applyPendingMigrations } from "@/lib/migrations/service";
-import { isImportJobMessage, isInboundQueueMessage, isWebhookRetryMessage } from "../worker-utils";
+import { processPluginJob } from "@/lib/plugins/host";
+import { applyPluginMigrations } from "@/lib/plugins/migrations";
+import { isImportJobMessage, isInboundQueueMessage, isPluginJobMessage, isWebhookRetryMessage } from "../worker-utils";
 import { createNodeRuntime } from "./runtime/env";
 import { resolveMaxHeaderSize } from "./runtime/http-options";
 import { isRealtimeOriginAllowed } from "./runtime/realtime-origin";
@@ -38,7 +40,10 @@ async function main() {
 	globalThis.__mailflareNodeEnv = env;
 
 	const migrated = runtime.database
-		? await applyMigrations(runtime.database, resolve(process.env.MIGRATIONS_DIR ?? join(process.cwd(), "drizzle", "migrations")))
+		? [
+			...(await applyMigrations(runtime.database, resolve(process.env.MIGRATIONS_DIR ?? join(process.cwd(), "drizzle", "migrations")))),
+			...(await applyPluginMigrations(env.DB, "sqlite")),
+		]
 		: (await applyPendingMigrations(env.DB)).applied;
 	if (migrated.length) console.log(`Applied ${migrated.length} migration(s): ${migrated.join(", ")}`);
 
@@ -48,6 +53,7 @@ async function main() {
 	runtime.outboundQueue.setConsumer(async (body) => {
 		if (isWebhookRetryMessage(body)) await processWebhookRetry(env, body as WebhookRetryMessage);
 		else if (isImportJobMessage(body)) await processImportJob(env, body);
+		else if (isPluginJobMessage(body)) await processPluginJob(env, body);
 		else await processOutboundQueue(env, body as OutboundQueueMessage);
 	});
 	runtime.agentQueue.setConsumer(async (body) => {
@@ -113,13 +119,13 @@ async function main() {
 		}
 		const cookie = request.headers.cookie ?? "";
 		const token = getSessionTokenFromRequest(new Request("http://localhost/", { headers: { cookie } }));
-		void Promise.all([getUserFromSession(env, token), getSessionFromToken(env, token)]).then(([user, session]) => {
-			if (!user || !session || user.disabled || user.deletedAt) {
+		void getUserAndSessionId(env, token).then((auth) => {
+			if (!auth || auth.user.disabled || auth.user.deletedAt) {
 				socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
 				socket.destroy();
 				return;
 			}
-			wss.handleUpgrade(request, socket, head, (ws) => runtime.realtime.attach(user.id, ws, session.id));
+			wss.handleUpgrade(request, socket, head, (ws) => runtime.realtime.attach(auth.user.id, ws, auth.sessionId));
 		}).catch((error) => {
 			// A failed session lookup must not leave the socket hanging.
 			console.error("Realtime session lookup failed", error);

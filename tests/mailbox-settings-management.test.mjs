@@ -17,9 +17,9 @@ await build({
 			export { createSession } from "./src/lib/auth/session.ts";
 			export { getMailboxAccessLevel, listAccessibleMailboxIds, listMailboxSenders } from "./src/lib/mailboxes/access.ts";
 			export { getAuthorizedSenderAddress } from "./src/lib/email/sender.ts";
-			export * as detail from "./src/app/api/mailboxes/[id]/route.ts";
-			export * as aliases from "./src/app/api/mailboxes/[id]/aliases/route.ts";
-			export * as avatar from "./src/app/api/mailboxes/[id]/avatar/route.ts";
+			export * as detail from "./packages/plugin-app-email/src/routes/mailboxes/[id]/route.ts";
+			export * as aliases from "./packages/plugin-app-email/src/routes/mailboxes/[id]/aliases/route.ts";
+			export * as avatar from "./packages/plugin-app-email/src/routes/mailboxes/[id]/avatar/route.ts";
 			export * as accountMailboxes from "./src/app/api/accounts/[id]/mailboxes/route.ts";
 		`,
 		resolveDir: root,
@@ -232,9 +232,9 @@ test("an alias cannot take an address another mailbox receives on all domains", 
 		UPDATE mailboxes SET use_all_domains=1 WHERE id='m-sam';
 	`);
 	const path = "/api/mailboxes/m-owner/aliases";
-	for (const localPart of ["sam", "s.am", "sam+billing"]) {
-		const taken = await aliases.POST(f.request("primary", path, "POST", { localPart, domainId: "three" }), context("m-owner"));
-		assert.equal(taken.status, 409);
+	for (const [localPart, status] of [["sam", 409], ["s.am", 409], ["sam+billing", 400]]) {
+		const refused = await aliases.POST(f.request("primary", path, "POST", { localPart, domainId: "three" }), context("m-owner"));
+		assert.equal(refused.status, status, localPart);
 	}
 	assert.equal(f.sql.prepare("SELECT count(*) AS count FROM mailbox_aliases").get().count, 0);
 	const free = await aliases.POST(f.request("primary", path, "POST", { localPart: "billing", domainId: "three" }), context("m-owner"));

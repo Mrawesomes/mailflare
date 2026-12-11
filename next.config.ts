@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { getSecurityHeaders } from "./src/lib/security/headers";
+import { getGuestCallHeaders, getSecurityHeaders, GUEST_CALL_PREFIX } from "./src/lib/security/headers";
 
 // This file ships in the Docker image next to headers.ts only, so it must not import anything else.
 
@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
 				: {},
 	},
   allowedDevOrigins: ['mail.dev'],
+	// Page payloads hold no mail (pages fetch their own data), so one already fetched is reused and a click does not
+	// wait for the server again.
+	experimental: { serverActions: { bodySizeLimit: "100mb" }, staleTimes: { dynamic: 300, static: 300 } },
 	typescript: {
     // !! WARN !!
     // Dangerously allow production builds to successfully complete
@@ -49,9 +52,11 @@ const nextConfig: NextConfig = {
 	async headers() {
 		return [
 			{
-				source: "/(.*)",
+				// Every path but the guest pages of calls (/calls/<id>).
+				source: `/:path((?!${GUEST_CALL_PREFIX.slice(1)}/).*)`,
 				headers: getSecurityHeaders(isVercel ? uploadSources() : []),
 			},
+			{ source: `${GUEST_CALL_PREFIX}/:id`, headers: getGuestCallHeaders() },
 		];
 	},
 };

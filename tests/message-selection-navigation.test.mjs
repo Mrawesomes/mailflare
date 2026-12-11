@@ -1,6 +1,7 @@
+import { hostAlias } from "./helpers/host-alias.mjs";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test, { after } from "node:test";
 import { build } from "esbuild";
@@ -24,6 +25,9 @@ globalThis.ResizeObserver = class {
 	observe() {}
 	disconnect() {}
 };
+
+// jsdom does no layout; the split view measures its container to decide whether two columns fit.
+Object.defineProperty(dom.window.HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 1200 });
 
 const mock = new Map([
 	["next/navigation", `
@@ -51,6 +55,13 @@ export function useRouter() {
 }
 export function useParams() { return {}; }
 `],
+	["./packages/plugin-app-email/src/system/components/messages/message-detail-page", `
+import React from "react";
+import { usePathname } from "next/navigation";
+export default function MessageDetailPage() {
+  return React.createElement("div", { "data-testid": "message-detail", "data-message-id": usePathname().split("/").pop() }, "Message detail");
+}
+`],
 	["next/link", `
 import React from "react";
 export default function Link({ href, children, ...props }) {
@@ -76,7 +87,7 @@ export function useSelectedMailbox() {
   return globalThis.__testMailboxState;
 }
 `],
-	["@/hooks/use-messages", `
+	["./packages/plugin-app-email/src/system/hooks/use-messages", `
 export function useMessages(folder, mailboxId, filters) {
   return globalThis.__testMessageList(filters);
 }
@@ -100,11 +111,12 @@ export function usePageLoading() {}
 export function useIsMobile() { return false; }
 export function useIsDesktop() { return globalThis.__testIsDesktop !== false; }
 export function useHasHover() { return true; }
+export function useIsSingleColumnViewport() { return globalThis.__testIsDesktop === false; }
 `],
 	["@/components/messages/use-conversation-view", `
 export function useConversationView() { return [true, () => {}]; }
 `],
-	["@/components/follow-ups/due-follow-ups", `
+	["./packages/plugin-app-email/src/system/components/follow-ups/due-follow-ups", `
 export function DueFollowUps() { return null; }
 `],
 ]);
@@ -122,21 +134,11 @@ await build({
 	stdin: {
 		contents: `
 			import React from "react";
-			import { usePathname } from "next/navigation";
-			import { MessageSplitLayout } from "./src/components/messages/message-split-layout.tsx";
-			import { inboxFolderConfig } from "./src/components/messages/message-folder-configs.ts";
+			import { MessageSplitLayout } from "./packages/plugin-app-email/src/system/components/messages/message-split-layout.tsx";
+			import { inboxFolderConfig } from "./packages/plugin-app-email/src/system/components/messages/message-folder-configs.ts";
 
 			export function Harness() {
-				const pathname = usePathname();
-				const detailPrefix = "/inbox/";
-				const detailId = pathname.startsWith(detailPrefix) ? pathname.slice(detailPrefix.length) : null;
-				return React.createElement(
-					MessageSplitLayout,
-					{ config: inboxFolderConfig },
-					detailId
-						? React.createElement("div", { "data-testid": "message-detail", "data-message-id": detailId }, "Message detail")
-						: null,
-				);
+				return React.createElement(MessageSplitLayout, { config: inboxFolderConfig });
 			}
 		`,
 		resolveDir: root,
@@ -150,12 +152,13 @@ await build({
 	jsx: "automatic",
 	packages: "external",
 	alias: { "@": join(root, "src") },
-	plugins: [{
+	plugins: [hostAlias, {
 		name: "message-selection-test-stubs",
 		setup(b) {
 			b.onResolve({ filter: /.*/ }, (args) => {
-				if (mock.has(args.path)) return { path: args.path, namespace: "test-stub" };
-				if (["./message-detail-navigation", "./message-navigation", "./message-list-row-actions", "./swipeable-row", "./use-two-column-reading"].includes(args.path)) {
+				const key = args.path.startsWith(".") && args.importer ? `./${relative(root, join(dirname(args.importer), args.path))}` : args.path;
+				if (mock.has(key)) return { path: key, namespace: "test-stub" };
+				if (/(^\.|components\/messages|components)\/(message-detail-navigation|message-navigation|message-list-row-actions|swipeable-row|use-two-column-reading)$/.test(args.path) && !/message-detail-page\.tsx$/.test(args.importer ?? "")) {
 					return { path: "relative-stub", namespace: "test-relative-stub" };
 				}
 				return undefined;
@@ -208,16 +211,13 @@ globalThis.__testMailboxState = {
 	mailboxes: [],
 };
 
+// The real hook keeps one list per page; a new array on every render would loop the effects that watch it.
+const updateMessages = () => {};
+const pages = new Map();
 globalThis.__testMessageList = (filters) => {
 	const offset = filters?.offset ?? 0;
-	const messages = allMessages.slice(offset, offset + 25);
-	return {
-		messages,
-		isLoading: false,
-		total: allMessages.length,
-		limit: 25,
-		updateMessages() {},
-	};
+	if (!pages.has(offset)) pages.set(offset, allMessages.slice(offset, offset + 25));
+	return { messages: pages.get(offset), isLoading: false, total: allMessages.length, limit: 25, updateMessages };
 };
 
 async function renderInbox({ desktop = true, twoColumnReading = true } = {}) {
@@ -272,7 +272,8 @@ test("opening a message keeps the selection made while no message was open", asy
 });
 
 test("opening a message keeps the selection on a page other than the first", async (t) => {
-	const { container, cleanup } = await renderInbox();
+	// Only the full-width list pages with buttons; the split view scrolls continuously.
+	const { container, cleanup } = await renderInbox({ desktop: false });
 	t.after(cleanup);
 
 	const nextPage = container.querySelector('button[aria-label="list.nextPage"]');
@@ -291,7 +292,7 @@ test("opening a message keeps the selection on a page other than the first", asy
 		globalThis.__setTestPathname("/inbox/m26");
 	});
 
-	assert.equal(checkedBoxes(container).length, 1, "the sidebar list stays on the same page and keeps the selected row");
+	assert.equal(checkedBoxes(container).length, 1, "the list stays on the same page and keeps the selected row");
 	assert.ok(container.querySelector('[data-testid="message-detail"]'), "the focused message stays visible on the second page too");
 });
 
@@ -319,22 +320,22 @@ test("the folder list stays mounted while reading and after returning to the fol
 
 	const list = container.querySelector('[role="list"]');
 	assert.ok(list, "the folder list is rendered by the layout");
-	assert.equal(list.closest('[aria-hidden="true"]'), null, "the list is exposed while no message is open");
+	assert.ok(list.closest('[aria-hidden="true"]') === null, "the list is exposed while no message is open");
 
 	await act(async () => {
 		globalThis.__setTestPathname("/inbox/m1");
 	});
 
-	assert.equal(container.querySelector('[role="list"]'), list, "opening a message does not remount the list");
+	assert.ok(container.querySelector('[role="list"]') === list, "opening a message does not remount the list");
 	assert.ok(container.querySelector('[data-testid="message-detail"]'), "the message detail is shown");
-	assert.equal(list.closest('[aria-hidden="true"]'), null, "the split list stays interactive");
+	assert.ok(list.closest('[aria-hidden="true"]') === null, "the split list stays interactive");
 
 	await act(async () => {
 		globalThis.__setTestPathname("/inbox");
 	});
 
-	assert.equal(container.querySelector('[role="list"]'), list, "returning to the folder does not remount the list");
-	assert.equal(container.querySelector('[data-testid="message-detail"]'), null, "the message detail is closed");
+	assert.ok(container.querySelector('[role="list"]') === list, "returning to the folder does not remount the list");
+	assert.ok(container.querySelector('[data-testid="message-detail"]') === null, "the message detail is closed");
 });
 
 test("a single-column reader keeps the list mounted but hidden", async (t) => {
@@ -348,7 +349,7 @@ test("a single-column reader keeps the list mounted but hidden", async (t) => {
 		globalThis.__setTestPathname("/inbox/m1");
 	});
 
-	assert.equal(container.querySelector('[role="list"]'), list, "opening a message does not remount the list");
+	assert.ok(container.querySelector('[role="list"]') === list, "opening a message does not remount the list");
 	assert.ok(list.closest('[aria-hidden="true"]'), "the hidden list is kept out of the accessibility tree");
 	assert.ok(container.querySelector('[data-testid="message-detail"]'), "the message detail covers the reader");
 
@@ -356,6 +357,6 @@ test("a single-column reader keeps the list mounted but hidden", async (t) => {
 		globalThis.__setTestPathname("/inbox");
 	});
 
-	assert.equal(container.querySelector('[role="list"]'), list, "returning to the folder keeps the same list");
-	assert.equal(list.closest('[aria-hidden="true"]'), null, "the list is exposed again");
+	assert.ok(container.querySelector('[role="list"]') === list, "returning to the folder keeps the same list");
+	assert.ok(list.closest('[aria-hidden="true"]') === null, "the list is exposed again");
 });
