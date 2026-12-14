@@ -11,6 +11,7 @@ import {
 } from "@simplewebauthn/browser";
 import { KeyRound, Mail, ShieldCheck } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
+import { AppSlot } from "@/plugins/app-pages";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +28,7 @@ import {
 	submitPasskeyMfa,
 } from "./utils";
 
-export function LoginClient({ adding = false, next }: { adding?: boolean; next?: string }) {
+export function LoginClient({ adding = false }: { adding?: boolean }) {
   const { t } = useLanguage();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -38,16 +39,13 @@ export function LoginClient({ adding = false, next }: { adding?: boolean; next?:
   const [methods, setMethods] = useState<string[]>([]);
   const [code, setCode] = useState("");
   const runningRef = useRef(false);
+  // Set while another kind of account is being added: its app shows its own sign-in instead of this form.
+  const [externalAccount, setExternalAccount] = useState(false);
 
   const finish = useCallback((redirect?: string) => {
-    // An MCP sign-in resumes on a full page load so its server page sees the new session.
-    if (next) {
-      window.location.assign(next);
-      return;
-    }
     router.replace(redirect ?? "/");
     router.refresh();
-  }, [router, next]);
+  }, [router]);
 
   // Offer saved passkeys through the browser's credential picker. This is
   // conditional mediation: it never opens a modal on its own.
@@ -275,7 +273,8 @@ export function LoginClient({ adding = false, next }: { adding?: boolean; next?:
           : t("auth.signInDescription")
       }
     >
-      <form method="post" onSubmit={onSubmit} className="space-y-5">
+      {adding && <AppSlot app="email-client" name="provider-picker" onExternal={setExternalAccount} />}
+      <form method="post" onSubmit={onSubmit} className="space-y-5" hidden={externalAccount}>
         <div className="space-y-2">
           <Label htmlFor="email">{t("auth.email")}</Label>
           <Input

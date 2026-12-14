@@ -1,3 +1,4 @@
+import { pluginDirectories } from "../scripts/plugin-dirs.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -117,9 +118,6 @@ const EXEMPT = {
 	"setup/prepare/route.ts": "first-run setup, refuses a database that already has tables",
 	"backups/recover/route.ts": "recovery after a failed restore, when no account may be left: proves a server secret and checks the origin",
 	"seed/route.ts": "development seeding, refuses outside a fresh dev database",
-	"oauth/register/route.ts": "MCP sign-in: open client registration (RFC 7591), no cookie authority to ride",
-	"oauth/token/route.ts": "MCP sign-in: proves a single-use code and its PKCE verifier, never the session cookie",
-	"oauth/revoke/route.ts": "MCP sign-in: proves the token being revoked (RFC 7009), never the session cookie",
 };
 const exemptReason = (relative) => Object.entries(EXEMPT).find(([prefix]) => relative === prefix || (prefix.endsWith("/") && relative.startsWith(prefix)))?.[1];
 // Handlers that read the session cookie themselves instead of through getCurrentUser must carry their own check.
@@ -169,8 +167,8 @@ function handlerSource(file, seen = new Set()) {
 	return all;
 }
 // Routes an app owns live in its package; the files left in src/app/api only hand over to them.
-const packageRoutes = readdirSync(join(root, "packages")).filter((name) => name.startsWith("plugin-app-") && existsSync(join(root, "packages", name, "src", "routes")))
-	.flatMap((name) => { const base = join(root, "packages", name, "src", "routes"); return [...walk(base)].map((file) => ({ file, relative: file.slice(base.length + 1).replaceAll("\\", "/") })); });
+const packageRoutes = [...pluginDirectories(root)].filter(([id, directory]) => id.startsWith("app-") && existsSync(join(directory, "src", "routes")))
+	.flatMap(([, directory]) => { const base = join(directory, "src", "routes"); return [...walk(base)].map((file) => ({ file, relative: file.slice(base.length + 1).replaceAll("\\", "/") })); });
 const handlers = [...[...walk(api)].filter((file) => !/appRoute\(/.test(readFileSync(file, "utf8"))).map((file) => ({ file, relative: file.slice(api.length + 1).replaceAll("\\", "/") })), ...packageRoutes]
 	.map((entry) => ({ ...entry, methods: [...mutationExports(readFileSync(entry.file, "utf8"))] }))
 	.filter((entry) => entry.methods.length);

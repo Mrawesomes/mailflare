@@ -1298,6 +1298,70 @@ export const bookings = sqliteTable(
 	(t) => [index("bookings_host_time_idx").on(t.hostId, t.startsAt), index("bookings_group_idx").on(t.groupId)],
 );
 
+/** Outside accounts (Gmail, any IMAP/SMTP) shown as mailboxes. Owned by the email-client app. */
+export const emailClientAccounts = sqliteTable(
+	"email_client_accounts",
+	{
+		id: text("id").primaryKey(),
+		userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+		mailboxId: text("mailbox_id").notNull().references(() => mailboxes.id, { onDelete: "cascade" }),
+		email: text("email").notNull(),
+		provider: text("provider").notNull(),
+		username: text("username").notNull(),
+		/** AES-256-GCM, see the app's `server/secrets.ts`. */
+		secret: text("secret").notNull(),
+		imapHost: text("imap_host").notNull(),
+		imapPort: integer("imap_port").notNull(),
+		imapSecurity: text("imap_security", { enum: ["tls", "starttls"] }).notNull(),
+		smtpHost: text("smtp_host").notNull(),
+		smtpPort: integer("smtp_port").notNull(),
+		smtpSecurity: text("smtp_security", { enum: ["tls", "starttls"] }).notNull(),
+		intervalMinutes: integer("interval_minutes").notNull().default(5),
+		lastSyncedAt: timestamp("last_synced_at"),
+		lastViewedAt: timestamp("last_viewed_at"),
+		lastError: text("last_error"),
+		lockedUntil: timestamp("locked_until"),
+		createdAt: timestamp("created_at").notNull().$defaultFn(() => new Date()),
+	},
+	(t) => [uniqueIndex("email_client_accounts_mailbox_idx").on(t.mailboxId), index("email_client_accounts_user_idx").on(t.userId)],
+);
+
+export const emailClientFolders = sqliteTable(
+	"email_client_folders",
+	{
+		id: text("id").primaryKey(),
+		accountId: text("account_id").notNull().references(() => emailClientAccounts.id, { onDelete: "cascade" }),
+		path: text("path").notNull(),
+		role: text("role").notNull(),
+		/** The local label standing for a folder the user made on the server. */
+		folderId: text("folder_id"),
+		uidValidity: integer("uid_validity").notNull().default(0),
+		newestUid: integer("newest_uid").notNull().default(0),
+		oldestUid: integer("oldest_uid").notNull().default(0),
+		started: bool("started").notNull().default(false),
+	},
+	(t) => [uniqueIndex("email_client_folders_path_idx").on(t.accountId, t.path)],
+);
+
+/** Where each local message sits on the server, and what both sides last agreed on. No foreign key to `messages` on purpose. */
+export const emailClientMessages = sqliteTable(
+	"email_client_messages",
+	{
+		messageId: text("message_id").primaryKey(),
+		accountId: text("account_id").notNull().references(() => emailClientAccounts.id, { onDelete: "cascade" }),
+		folderPath: text("folder_path").notNull(),
+		uid: integer("uid").notNull(),
+		read: bool("read").notNull().default(false),
+		starred: bool("starred").notNull().default(false),
+		status: text("status").notNull(),
+		folderId: text("folder_id"),
+		bodyLoaded: bool("body_loaded").notNull().default(false),
+		/** The user deleted it for good here; the server copy is removed at the next sync. */
+		deleted: bool("deleted").notNull().default(false),
+	},
+	(t) => [index("email_client_messages_uid_idx").on(t.accountId, t.folderPath, t.uid)],
+);
+
 export const routingRules = sqliteTable(
 	"routing_rules",
 	{
@@ -1888,46 +1952,6 @@ export const mcpKeyMailboxes = sqliteTable("mcp_key_mailboxes", {
 	index("mcp_key_mailboxes_mailbox_idx").on(t.mailboxId),
 ]);
 
-/**
- * MCP clients that registered themselves for sign-in (OAuth dynamic client registration, RFC 7591), such as
- * Claude's custom connectors. A client only names itself and its redirect addresses; access comes from the
- * MCP key a user grants it on the consent screen. See src/lib/oauth.
- */
-export const oauthClients = sqliteTable("oauth_clients", {
-	id: text("id").primaryKey(),
-	name: text("name").notNull(),
-	/** JSON array of the exact redirect URIs the client registered. */
-	redirectUris: text("redirect_uris").notNull(),
-	createdAt: timestamp("created_at").notNull().$defaultFn(() => new Date()),
-	/** Set when the client first exchanges a code; registrations never used are purged after a day. */
-	lastUsedAt: timestamp("last_used_at"),
-}, (t) => [index("oauth_clients_created_idx").on(t.createdAt)]);
-
-/** Single-use authorization codes for MCP sign-in, valid for five minutes. Only a SHA-256 of the code is stored. */
-export const oauthAuthorizationCodes = sqliteTable("oauth_authorization_codes", {
-	/** SHA-256 hex of the code. */
-	id: text("id").primaryKey(),
-	clientId: text("client_id").notNull().references(() => oauthClients.id, { onDelete: "cascade" }),
-	userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-	redirectUri: text("redirect_uri").notNull(),
-	/** PKCE S256 challenge. */
-	codeChallenge: text("code_challenge").notNull(),
-	/** JSON array of the MCP scopes the user granted. */
-	scopes: text("scopes").notNull(),
-	/** JSON array of the mailboxes the user granted. */
-	mailboxIds: text("mailbox_ids").notNull(),
-	/** RFC 8707 resource the client asked for, when it sent one. */
-	resource: text("resource"),
-	/** The user ticked "approve its own sends" on the consent screen; copied to the key. */
-	canApproveOwnSends: bool("can_approve_own_sends").notNull().default(false),
-	expiresAt: timestamp("expires_at").notNull(),
-	createdAt: timestamp("created_at").notNull().$defaultFn(() => new Date()),
-}, (t) => [
-	index("oauth_authorization_codes_client_idx").on(t.clientId),
-	index("oauth_authorization_codes_user_idx").on(t.userId),
-	index("oauth_authorization_codes_expires_idx").on(t.expiresAt),
-]);
-
 export const driveItems = sqliteTable("drive_items", {
 	id: text("id").primaryKey(),
 	ownerId: text("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -2090,6 +2114,9 @@ export const schema = {
 	agentConversations,
 	agentChatMessages,
 	mcpCredentials,
+	emailClientAccounts,
+	emailClientFolders,
+	emailClientMessages,
 	pluginStates,
 	pluginRecords,
 	meetingLinks,
